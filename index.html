@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحاضرة الأولى: الري والموارد المائية والصرف الزراعي | جامعة برج العرب التكنولوجية</title>
+<style>
+  :root {
+    --primary: #0f4c5c;
+    --primary-light: #1b6ca8;
+    --secondary: #2a9d8f;
+    --accent: #e76f51;
+    --bg: #f4f7f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.8; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    padding: 2rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  header .uni { font-size: 0.9rem; opacity: 0.9; margin-bottom: 0.3rem; }
+  header h1 { font-size: 1.7rem; margin-bottom: 0.4rem; }
+  header p { font-size: 0.95rem; opacity: 0.92; }
+
+  /* Sticky Navigation */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: #fff; border-bottom: 2px solid var(--border);
+    display: flex; overflow-x: auto; gap: 0.4rem; padding: 0.6rem 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  nav button {
+    background: var(--bg); border: 1px solid var(--border);
+    padding: 0.45rem 0.9rem; border-radius: 20px; cursor: pointer;
+    font-weight: 600; font-size: 0.85rem; white-space: nowrap; color: var(--primary);
+    transition: 0.2s;
+  }
+  nav button:hover, nav button.active {
+    background: var(--primary); color: #fff; border-color: var(--primary);
+  }
+
+  /* Container & Cards */
+  .container { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem 3rem; }
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card); border-radius: 12px; padding: 1.5rem;
+    margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-right: 5px solid var(--primary);
+  }
+  .card.secondary { border-right-color: var(--secondary); }
+  .card.accent { border-right-color: var(--accent); }
+
+  h2 { color: var(--primary); font-size: 1.35rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+  h2 span.en { font-size: 0.95rem; color: var(--secondary); font-weight: 600; direction: ltr; }
+  h3 { color: var(--primary-light); font-size: 1.12rem; margin: 1.1rem 0 0.6rem; }
+
+  /* Stats Grid */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .stat-box {
+    background: linear-gradient(145deg, #f8fafc, #eef2f6);
+    border: 1px solid var(--border); border-radius: 10px; padding: 1rem; text-align: center;
+  }
+  .stat-box .num { font-size: 1.45rem; font-weight: 800; color: var(--primary); direction: ltr; }
+  .stat-box .label { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { padding: 0.75rem; border: 1px solid var(--border); text-align: right; }
+  th { background: var(--primary); color: #fff; font-weight: 600; }
+  tr:nth-child(even) { background: #f8fafc; }
+
+  /* Clean Math & Fraction Styling */
+  .math-inline {
+    display: inline-block;
+    direction: ltr;
+    font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    font-weight: bold;
+    color: #0c4a6e;
+    background: #f0f9ff;
+    padding: 0 5px;
+    border-radius: 4px;
+    margin: 0 2px;
+  }
+  .formula-card {
+    background: #f0f9ff;
+    border: 1.5px solid #bae6fd;
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin: 0.9rem 0;
+  }
+  .formula-display {
+    direction: ltr;
+    text-align: center;
+    font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #0c4a6e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    padding: 0.4rem 0;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 4px;
+  }
+  .frac .num { border-bottom: 2px solid #0c4a6e; padding: 0 6px 2px; }
+  .frac .den { padding: 2px 6px 0; }
+  .formula-note {
+    direction: rtl;
+    text-align: right;
+    font-size: 0.92rem;
+    color: var(--text);
+    margin-top: 0.6rem;
+    border-top: 1px solid #dbeafe;
+    padding-top: 0.5rem;
+  }
+
+  /* Problem Cards (Clean PDF-like Layout) */
+  .problem-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-right: 5px solid var(--primary-light);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .problem-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.8rem;
+  }
+  .problem-title { font-weight: 800; color: var(--primary); font-size: 1.08rem; }
+  .problem-en { direction: ltr; font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+  .given-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.8rem;
+  }
+  .given-box strong.sec-lbl { color: var(--primary); display: block; margin-bottom: 0.35rem; }
+  .given-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.45rem;
+  }
+  .given-item {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.92rem;
+  }
+  .req-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+  }
+  .solution-box {
+    display: none;
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 0.8rem;
+  }
+  .step-row {
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.65rem;
+  }
+  .step-title { font-weight: 700; color: #166534; margin-bottom: 0.3rem; }
+  .step-calc {
+    direction: ltr;
+    text-align: left;
+    font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    font-size: 1.05rem;
+    background: #f8fafc;
+    padding: 0.45rem 0.8rem;
+    border-radius: 6px;
+    border-left: 3px solid #16a34a;
+    color: #0f172a;
+    overflow-x: auto;
+  }
+  .final-ans {
+    background: #14532d;
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-top: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .final-ans span.val { direction: ltr; font-family: 'Cambria Math', 'Times New Roman', serif; }
+
+  /* Flowcharts */
+  .flow { display: flex; flex-direction: column; gap: 0.5rem; margin: 1rem 0; }
+  .flow-step { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.8rem 1rem; }
+  .flow-step strong { color: var(--primary); }
+  .flow-arrow { text-align: center; color: var(--secondary); font-weight: bold; font-size: 1.2rem; }
+
+  /* Bars for Charts */
+  .bar-group { margin: 0.7rem 0; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .bar-bg { background: #e2e8f0; border-radius: 20px; height: 14px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--secondary); border-radius: 20px; }
+
+  /* Interactive Buttons */
+  .btn {
+    background: var(--primary); color: #fff; border: none; padding: 0.55rem 1.2rem;
+    border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+  }
+  .btn:hover { background: var(--primary-light); }
+  .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+  .btn-outline:hover { background: var(--primary); color: #fff; }
+
+  /* Glossary & Quiz */
+  #glossarySearch {
+    width: 100%; padding: 0.8rem 1rem; border: 2px solid var(--border);
+    border-radius: 10px; font-size: 1rem; margin-bottom: 1rem;
+  }
+  .term-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.8rem; }
+  .term-item { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem; }
+  .term-item .en-term { direction: ltr; text-align: left; font-weight: 700; color: var(--primary); font-size: 1rem; }
+  .term-item .ar-term { font-weight: 600; color: var(--secondary); margin-top: 0.2rem; }
+  .term-item .desc { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+
+  .quiz-q { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin-bottom: 1rem; }
+  .quiz-opt {
+    display: block; width: 100%; text-align: right; padding: 0.7rem 1rem;
+    margin: 0.4rem 0; border: 1px solid var(--border); border-radius: 8px;
+    background: #f8fafc; cursor: pointer; font-size: 0.95rem;
+  }
+  .quiz-opt:hover { background: #e2e8f0; }
+  .quiz-opt.correct { background: #dcfce7; border-color: var(--success); color: #14532d; font-weight: bold; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+
+  ul { padding-right: 1.4rem; margin: 0.5rem 0; }
+  li { margin-bottom: 0.4rem; }
+  .badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 0.15rem 0.55rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="uni">جامعة برج العرب التكنولوجية | كلية تكنولوجيا الصناعة والطاقة | برنامج تكنولوجيا الجرارات والمعدات الزراعية والري (الفرقة الأولى)</div>
+  <h1>المحاضرة الأولى: مقدمة في الري والموارد المائية والصرف الزراعي</h1>
+  <p>Lecture 1: Introduction to Irrigation, Water Resources, and Drainage — أساسيات تكنولوجيا المعدات الزراعية</p>
+</header>
+
+<nav id="navBar">
+  <button class="active" onclick="showTab('all', this)">عرض الكل</button>
+  <button onclick="showTab('sec1', this)">1. الماء للنبات</button>
+  <button onclick="showTab('sec2', this)">2. موارد المياه بمصر</button>
+  <button onclick="showTab('sec3', this)">3. نظم وشبكات الري</button>
+  <button onclick="showTab('sec4', this)">4. السعة الحقلية</button>
+  <button onclick="showTab('sec5', this)">5. الاحتياجات المائية</button>
+  <button onclick="showTab('sec6', this)">6. الصرف الزراعي</button>
+  <button onclick="showTab('sec7', this)">7. المسائل المحلولة والتدريبية</button>
+  <button onclick="showTab('sec8', this)">8. قاموس المصطلحات</button>
+  <button onclick="showTab('sec9', this)">9. اختبار تفاعلي</button>
+</nav>
+
+<div class="container">
+
+  <!-- SECTION 1 -->
+  <div id="sec1" class="section active">
+    <div class="card">
+      <h2>1. أهمية ودور الماء للنبات <span class="en">Importance and Role of Water for Plants</span></h2>
+      <p>يُعد الماء العامل المحدد الأهم للإنتاج الزراعي في الدول الجافة مثل مصر. يمتص المحصول مئات اللترات من الماء عبر جذوره لإنتاج كيلوجرام واحد فقط من الحبوب أو الثمار الجافة.</p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="num">80% – 90%</div>
+          <div class="label">نسبة الماء في الأنسجة النباتية الخضراء الطازجة (بالوزن)</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">40% – 50%</div>
+          <div class="label">نسبة الماء في الأنسجة الخشبية</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">&gt; 95%</div>
+          <div class="label">نسبة الماء الممتص الذي يخرج كبخار عبر الأوراق (النتح Transpiration)</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">&lt; 5%</div>
+          <div class="label">النسبة المتبقية لبناء الخلايا والسكريات</div>
+        </div>
+      </div>
+
+      <h3>الوظائف الفسيولوجية الخمس الأساسية للماء في النبات:</h3>
+      <ul>
+        <li><strong>عملية التمثيل الضوئي (Photosynthesis):</strong> يتفاعل الماء مع ثاني أكسيد الكربون (<span class="math-inline">CO<sub>2</sub></span>) داخل الأوراق الخضراء في وجود ضوء الشمس لتكوين الجلوكوز (غذاء النبات) وإطلاق الأكسجين. نقص الماء يبطئ العملية فوراً ويخفض المحصول.</li>
+        <li><strong>مذيب وناقل للعناصر الغذائية (Nutrient Solvent & Transport):</strong> لا تستطيع الجذور امتصاص الأسمدة الجافة أو المعادن الصلبة؛ يذيب الماء العناصر (مثل النيتروجين والفوسفور والبوتاسيوم) في محلول التربة وينقلها لأعلى عبر أوعية الخشب (Xylem vessels).</li>
+        <li><strong>ضغط الامتلاء ونمو الخلايا (Turgor Pressure & Cell Growth):</strong> يملأ الماء الفجوات العصارية للخلايا مولداً ضغطاً هيدروليكياً داخلياً (Turgor Pressure) يحافظ على انتصاب السيقان وتمدد الأوراق واختراق الجذور للتربة، وعند نقصه يذبل النبات.</li>
+        <li><strong>تنظيم الحرارة والنتح (Temperature Regulation / Transpiration):</strong> تبخر الماء عبر الثغور (Stomata) يمتص الطاقة الحرارية ويبرد الأوراق لحمايتها من الاحتراق في حرارة الصيف العالية بمصر.</li>
+        <li><strong>إنبات البذور والتفاعلات الحيوية (Seed Germination & Biochemical Reactions):</strong> تظل البذور الجافة ساكنة حتى تمتص الماء (التشرب Imbibition)، مما يلين غلاف البذرة وينشط الإنزيمات لتحويل النشا المخزن إلى طاقة.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div id="sec2" class="section active">
+    <div class="card secondary">
+      <h2>2. مصادر المياه الرئيسية في مصر <span class="en">Main Water Resources in Egypt</span></h2>
+      <p>تُصنف مصر كدولة جافة إلى شبه جافة حيث تغطي الصحراء أكثر من <strong>95%</strong> من مساحتها. تنقسم الميزانية المائية إلى <strong>مصادر تقليدية (Conventional)</strong> بإجمالي <strong>59.25 مليار م³/سنة</strong> و<strong>مصادر غير تقليدية (Non-Conventional)</strong> لسد الفجوة مع الطلب الوطني الذي يتجاوز <strong>80 مليار م³/سنة</strong>.</p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="num">59.25 BCM/yr</div>
+          <div class="label">إجمالي الموارد العذبة التقليدية (وزارة الموارد المائية والري)</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">~500 m³/yr</div>
+          <div class="label">نصيب الفرد سنوياً (أقل من خط الفقر المائي العالمي 1,000 م³)</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">85% / 15%</div>
+          <div class="label">وارد النيل عند السد العالي: 85% الهضبة الإثيوبية و15% البحيرات الاستوائية</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>مصدر المياه (Water Resource)</th>
+              <th>الكمية السنوية (BCM/yr)</th>
+              <th>النسبة من التقليدي</th>
+              <th>الملاحظات الهندسية</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>نهر النيل (Nile River)</strong></td>
+              <td>55.50 مليار م³/سنة</td>
+              <td><strong>93.7%</strong> (~97% من المتجدد)</td>
+              <td>حصة مصر السنوية الثابتة؛ تُخزن في بحيرة ناصر خلف السد العالي.</td>
+            </tr>
+            <tr>
+              <td><strong>المياه الجوفية العميقة (Deep Groundwater)</strong></td>
+              <td>2.10 مليار م³/سنة</td>
+              <td><strong>3.5%</strong></td>
+              <td>خزانات جوفية أحفورية غير متجددة (الخزان النوبي) بالصحراء الغربية والوادي الجديد وسيناء.</td>
+            </tr>
+            <tr>
+              <td><strong>الأمطار والسيول (Rainfall & Flash Floods)</strong></td>
+              <td>1.30 مليار م³/سنة</td>
+              <td><strong>2.2%</strong></td>
+              <td>تتركز شتاءً على الساحل الشمالي (الإسكندرية ومطروح) وسيول موسمية بسيناء والصعيد.</td>
+            </tr>
+            <tr>
+              <td><strong>المياه المحلاة (Desalinated Water)</strong></td>
+              <td>0.35 مليار م³/سنة</td>
+              <td><strong>0.6%</strong></td>
+              <td>تحلية مياه البحر والمياه قليلة الملوحة للمدن الساحلية والمنتجعات وفي توسع سريع.</td>
+            </tr>
+            <tr>
+              <td><strong>الإجمالي التقليدي (Total Conventional)</strong></td>
+              <td><strong>59.25 مليار م³/سنة</strong></td>
+              <td><strong>100%</strong></td>
+              <td>الأساس الرسمي للموارد المائية العذبة التقليدية في مصر.</td>
+            </tr>
+            <tr>
+              <td><strong>المياه الجوفية السطحية وإعادة الاستخدام</strong></td>
+              <td><strong>~20+ مليار م³/سنة</strong></td>
+              <td>موارد غير تقليدية</td>
+              <td>خزان الوادي والدلتا السطحي (~6 مليار م³ من تسرب الري) + إعادة استخدام الصرف الزراعي (بحر البقر، الدلتا الجديدة) + الصرف المعالج.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>التوزيع البياني للموارد المائية التقليدية (59.25 مليار م³/سنة):</h3>
+      <div class="bar-group">
+        <div class="bar-label"><span>حصة نهر النيل (Nile River Quota)</span><span>55.50 BCM (93.7%)</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:93.7%; background:#0f4c5c;"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-label"><span>المياه الجوفية العميقة (Deep Groundwater)</span><span>2.10 BCM (3.5%)</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:8%; background:#2a9d8f;"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-label"><span>الأمطار والسيول (Rainfall & Flash Floods)</span><span>1.30 BCM (2.2%)</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:5%; background:#38bdf8;"></div></div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-label"><span>المياه المحلاة (Desalinated Water)</span><span>0.35 BCM (0.6%)</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:2.5%; background:#64748b;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div id="sec3" class="section active">
+    <div class="card">
+      <h2>3. الري: التعريف والأنواع والنظم ومكونات الشبكة <span class="en">Irrigation Systems & Networks</span></h2>
+      <p><strong>تعريف الري (Irrigation):</strong> هو الإضافة الصناعية المتحكم بها للمياه إلى التربة الزراعية لتوفير الرطوبة اللازمة لنمو المحاصيل عندما تكون الأمطار غير كافية.</p>
+      <p><strong>الأهداف الهندسية الأربعة للري الحديث:</strong> (1) تلبية الاحتياج المائي للمحصول في الوقت والكمية المناسبة، (2) غسيل الأملاح الزائدة (Leaching) أسفل منطقة الجذور، (3) تليين القشرة الصلبة للتربة لتسهيل الحرث والإنبات، (4) إضافة الأسمدة الذائبة مع مياه الري (Fertigation).</p>
+
+      <h3>مقارنة نظم الري الأربعة الرئيسية:</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>نظام الري (Irrigation System)</th>
+              <th>آلية العمل (Working Principle)</th>
+              <th>الكفاءة (Efficiency)</th>
+              <th>أفضل ظروف الاستخدام</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الري السطحي (Surface Irrigation)</strong></td>
+              <td>تدفق الماء بالجاذبية: <strong>الحوضي (Basin)</strong>، <strong>الخطوط (Furrow)</strong>، <strong>الشرائح (Border)</strong>.</td>
+              <td><strong>50% – 65%</strong></td>
+              <td>الأراضي الثقيلة والمتوسطة المستوية في الوادي والدلتا والمحاصيل الحقلية.</td>
+            </tr>
+            <tr>
+              <td><strong>الري بالرش (Sprinkler Irrigation)</strong></td>
+              <td>ضخ الماء في مواسير تحت ضغط ورشه كالمطر: ثابت، متنقل، و<strong>الري المحوري (Center Pivot)</strong>.</td>
+              <td><strong>70% – 85%</strong></td>
+              <td>الأراضي الرملية والطميية الجديدة والمتموجة (القمح، البرسيم، البطاطس).</td>
+            </tr>
+            <tr>
+              <td><strong>الري بالتنقيط (Drip / Trickle)</strong></td>
+              <td>توصيل بطيء بضغط منخفض (<strong>2–8 لتر/ساعة</strong> للنقاطة) مباشرة لمنطقة الجذور عبر نقاطات (Emitters).</td>
+              <td><strong>85% – 95%</strong></td>
+              <td>البساتين، الخضروات، الصوب الزراعية، والأراضي الصحراوية الرملية.</td>
+            </tr>
+            <tr>
+              <td><strong>الري تحت السطحي (Subsurface)</strong></td>
+              <td>خراطيم تنقيط مدفونة (SDI) أو التحكم في منسوب الماء الأرضي لترطيب الجذور من أسفل.</td>
+              <td><strong>85% – 95%</strong></td>
+              <td>المحاصيل المعمرة عالية القيمة والمناطق الجافة شديدة البخر (يتطلب فلترة دقيقة).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>المكونات الرئيسية لشبكة الري الحديث (مسار المياه):</h3>
+      <div class="flow">
+        <div class="flow-step"><strong>المرحلة 1: مصدر المياه ووحدة الضخ (Water Source & Pumping Unit):</strong> مأخذ ترعة أو بئر أو خزان + طلمبة طاردة مركزية (Centrifugal) أو غاطسة (Submersible) تعمل بالكهرباء أو الديزل أو الطاقة الشمسية لتوفير التصرف (<span class="math-inline">Q</span>) والضاغط (<span class="math-inline">H</span>).</div>
+        <div class="flow-arrow">⬇</div>
+        <div class="flow-step"><strong>المرحلة 2: وحدة التحكم الرئيسية والفلترة (Control Head & Filtration):</strong> فلاتر رملية (Sand/Media) للمواد العضوية، هيدروسيكلون لفصل الرمال، فلاتر شبكية أو قرصية (Screen/Disc) للشوائب الدقيقة + عدادات ضغط وتصرف ومحابس هواء وعدم رجوع + وحدة التسميد (Fertigation - فنتوري أو خزان).</div>
+        <div class="flow-arrow">⬇</div>
+        <div class="flow-step"><strong>المرحلة 3: الخط الرئيسي والخطوط تحت الرئيسية (Mainline & Sub-mainlines):</strong> مواسير uPVC أو HDPE مدفونة تنقل المياه المضغوطة وتوزعها على قطاعات/مناوبات الري.</div>
+        <div class="flow-arrow">⬇</div>
+        <div class="flow-step"><strong>المرحلة 4: خطوط التوزيع والخطوط الفرعية (Manifolds & Laterals):</strong> محابس تحكم المناطق تغذي الخراطيم الفرعية (PE Laterals بأقطار 16–20 مم غالباً) الممتدة بمحاذاة صفوف النباتات.</div>
+        <div class="flow-arrow">⬇</div>
+        <div class="flow-step"><strong>المرحلة 5: أجهزة التوزيع الحقلي (Application Devices → Root Zone):</strong> نقاطات (Drippers) أو رشاشات (Sprinklers) أو مواسير مبوبة (Gated pipes) توصل المياه بانتظام لمنطقة الجذور.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div id="sec4" class="section active">
+    <div class="card secondary">
+      <h2>4. السعة الحقلية: للتربة وللمعدات الزراعية <span class="en">Field Capacity: Soil vs. Machinery</span></h2>
+
+      <h3>أولاً: السعة الحقلية للتربة وثوابت الرطوبة (Soil Field Capacity)</h3>
+      <ul>
+        <li><strong>التشبع (Saturation):</strong> امتلاء جميع مسام التربة بالماء بعد الري الغزير أو المطر.</li>
+        <li><strong>السعة الحقلية للتربة (Soil Field Capacity - FC):</strong> الماء المتبقي في المسام الشعرية الدقيقة ضد الجاذبية بعد 24 إلى 48 ساعة من الصرف (عند شد رطوبي <strong>-0.33 بار</strong> أو <span class="math-inline">-1/3 atm</span>).</li>
+        <li><strong>نقطة الذبول الدائم (Permanent Wilting Point - PWP):</strong> الحد الأدنى لرطوبة التربة (عند شد <strong>-15 بار</strong>) حيث تمسك حبيبات التربة بالماء بقوة تعجز معها الجذور عن الامتصاص فيذبل النبات بشكل دائم.</li>
+        <li><strong>الماء الميسر الكلي (Total Available Water - TAW):</strong> الماء المحصور بين FC و PWP (في التربة الرملية <strong>60–110 مم/م</strong>، وفي الطميية <strong>130–190 مم/م</strong>).</li>
+      </ul>
+
+      <div class="formula-card">
+        <div class="formula-display">
+          <span>&theta;<sub>FC</sub> =</span>
+          <span class="frac"><span class="num">&gamma;<sub>b</sub></span><span class="den">&gamma;<sub>w</sub></span></span>
+          <span>&times; W<sub>FC</sub></span>
+        </div>
+        <div class="formula-note">
+          حيث: <span class="math-inline">&theta;<sub>FC</sub></span> المحتوى الرطوبي الحجمي عند السعة الحقلية (<span class="math-inline">m<sup>3</sup>/m<sup>3</sup></span>)، <span class="math-inline">&gamma;<sub>b</sub></span> الكثافة الظاهرية للتربة (<span class="math-inline">g/cm<sup>3</sup></span>)، <span class="math-inline">&gamma;<sub>w</sub></span> كثافة الماء (<span class="math-inline">1.0 g/cm<sup>3</sup></span>)، و <span class="math-inline">W<sub>FC</sub></span> الرطوبة الوزنية (<span class="math-inline">g/g</span>).
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-display">
+          <span>TAW = 1000 &times; (&theta;<sub>FC</sub> &minus; &theta;<sub>WP</sub>) &times; Z<sub>r</sub></span>
+          <span>|</span>
+          <span>RAW = p &times; TAW</span>
+        </div>
+        <div class="formula-note">
+          حيث: <span class="math-inline">TAW</span> الماء الميسر الكلي (<span class="math-inline">mm</span>)، <span class="math-inline">Z<sub>r</sub></span> عمق الجذور الفعال (<span class="math-inline">m</span>)، <span class="math-inline">RAW</span> الماء الميسر السهل (<span class="math-inline">mm</span>)، و <span class="math-inline">p</span> معامل الاستنزاف المسموح به (<strong>0.40 – 0.55</strong>).
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>قوام التربة (FAO-56)</th>
+              <th>السعة الحقلية (<span class="math-inline">&theta;<sub>FC</sub></span>)</th>
+              <th>نقطة الذبول (<span class="math-inline">&theta;<sub>WP</sub></span>)</th>
+              <th>الماء الميسر الكلي (<span class="math-inline">TAW</span>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>رملية طميية (Loamy Sand)</strong></td><td>0.15 م³/م³</td><td>0.06 م³/م³</td><td>90 مم/م</td></tr>
+            <tr><td><strong>طميية (Silt)</strong></td><td>0.32 م³/م³</td><td>0.15 م³/م³</td><td>170 مم/م</td></tr>
+            <tr><td><strong>طينية طميية (Silty Clay)</strong></td><td>0.35 م³/م³</td><td>0.23 م³/م³</td><td>120 مم/م</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>ثانياً: السعة الحقلية النظرية والفعلية للمعدات (Machinery Field Capacity)</h3>
+      <ul>
+        <li><strong>السعة الحقلية النظرية (Theoretical Field Capacity - TFC):</strong> أقصى معدل لتغطية المساحة في الساعة لو عملت المعدة بكامل عرضها التشغيلي (<span class="math-inline">W</span>) وسرعتها (<span class="math-inline">S</span>) دون أي وقت ضائع.</li>
+        <li><strong>السعة الحقلية الفعلية (Actual Field Capacity - AFC):</strong> المعدل الحقيقي للمساحة المنجزة في الساعة شاملة وقت الدوران والتداخل وإعادة التعبئة.</li>
+        <li><strong>الكفاءة الحقلية (Field Efficiency - E<sub>f</sub>):</strong> النسبة المئوية بين السعة الفعلية والنظرية (تتراوح غالباً بين <strong>65% – 85%</strong>).</li>
+      </ul>
+
+      <div class="formula-card">
+        <div class="formula-display">
+          <span>TFC =</span>
+          <span class="frac"><span class="num">W &times; S</span><span class="den">10</span></span>
+          <span>[ha/hr]</span>
+          <span>&nbsp;أو&nbsp;</span>
+          <span>TFC =</span>
+          <span class="frac"><span class="num">W &times; S</span><span class="den">4.2</span></span>
+          <span>[feddan/hr]</span>
+        </div>
+        <div class="formula-note">
+          حيث: <span class="math-inline">W</span> عرض التشغيل بالمتر (<span class="math-inline">m</span>)، <span class="math-inline">S</span> السرعة الأمامية بالكيلومتر/ساعة (<span class="math-inline">km/hr</span>)، 1 هكتار = <span class="math-inline">10,000 m<sup>2</sup></span>، و1 فدان = <span class="math-inline">4,200 m<sup>2</sup></span>.
+        </div>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-display">
+          <span>AFC =</span>
+          <span class="frac"><span class="num">A</span><span class="den">T</span></span>
+          <span>= TFC &times; E<sub>f</sub></span>
+          <span>|</span>
+          <span>E<sub>f</sub> (%) =</span>
+          <span class="frac"><span class="num">AFC</span><span class="den">TFC</span></span>
+          <span>&times; 100</span>
+        </div>
+        <div class="formula-note">
+          حيث: <span class="math-inline">A</span> المساحة الفعلية المنجزة (فدان أو هكتار)، و <span class="math-inline">T</span> الزمن الكلي للتشغيل بالساعة (<span class="math-inline">hr</span>).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div id="sec5" class="section active">
+    <div class="card">
+      <h2>5. الاحتياجات المائية للمحصول <span class="en">Crop Water Requirements</span></h2>
+      <ul>
+        <li><strong>البخر-نتح (Evapotranspiration - ET):</strong> مجموع الفاقد بالبخر من سطح التربة (Evaporation) والنتح من أوراق النبات (Transpiration).</li>
+        <li><strong>البخر-نتح المرجعي (ET<sub>o</sub>):</strong> معدل البخر-نتح (<span class="math-inline">mm/day</span>) من مسطح عشب أخضر قياسي جيد الري، ويعكس الظروف المناخية فقط (معادلة FAO Penman-Monteith).</li>
+        <li><strong>معامل المحصول (Crop Coefficient - K<sub>c</sub>):</strong> معامل لا بُعدي يضبط <span class="math-inline">ET<sub>o</sub></span> حسب نوع المحصول ومرحلة نموه: منخفض في مرحلة البداية (<strong>0.3 – 0.5</strong>)، يرتفع في النمو الخضري، يبلغ ذروته في منتصف الموسم (<strong>1.05 – 1.20</strong>)، ثم ينخفض في مرحلة النضج والحصاد.</li>
+      </ul>
+
+      <div class="formula-card">
+        <div class="formula-display">
+          <span>ET<sub>c</sub> = K<sub>c</sub> &times; ET<sub>o</sub></span>
+          <span>|</span>
+          <span>NIR = ET<sub>c</sub> &minus; P<sub>eff</sub></span>
+          <span>|</span>
+          <span>GIR =</span>
+          <span class="frac"><span class="num">NIR</span><span class="den">E<sub>a</sub></span></span>
+        </div>
+        <div class="formula-note">
+          <span class="math-inline">ET<sub>c</sub></span> الاحتياج المائي للمحصول (<span class="math-inline">mm/day</span>) | <span class="math-inline">NIR</span> الاحتياج الصافي للري | <span class="math-inline">P<sub>eff</sub></span> المطر الفعال | <span class="math-inline">GIR</span> الاحتياج الكلي للري | <span class="math-inline">E<sub>a</sub></span> كفاءة إضافة نظام الري.<br>
+          <span class="badge">تحويلات هامة:</span> <strong>1 مم عمق ماء = 1 لتر/م² = 10 م³/هكتار = 4.2 م³/فدان</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div id="sec6" class="section active">
+    <div class="card accent">
+      <h2>6. الصرف الزراعي ومكونات شبكة الصرف <span class="en">Agricultural Drainage & Network Components</span></h2>
+      <p>الري المستمر دون صرف كافٍ يرفع منسوب الماء الأرضي لمنطقة الجذور مسبباً <strong>الغدق (Waterlogging)</strong> واختناق الجذور، كما يؤدي صعود الماء بالخاصية الشعرية وتبخره إلى <strong>تملح التربة (Soil Salinization)</strong>.</p>
+      <ul>
+        <li><strong>الصرف الزراعي (Agricultural Drainage):</strong> الإزالة الهندسية للمياه الزائدة والأملاح الذائبة من منطقة الجذور لتهوية التربة وخفض منسوب الماء الأرضي لعمق آمن (عادة <strong>1.0 – 1.5 متر</strong>).</li>
+        <li><strong>الصرف السطحي (Surface Drainage) مقابل الصرف المغطى (Subsurface / Tile Drainage):</strong> السطحي يستخدم قنوات مكشوفة لصرف المياه السطحية، بينما المغطى (المنتشر في دلتا النيل) يستخدم مواسير مثقبة مدفونة محاطة بفلتر حصوي أو صناعي دون إهدار مساحة الأرض الزراعية.</li>
+      </ul>
+
+      <h3>مكونات شبكة الصرف الزراعي (المسار):</h3>
+      <div class="flow">
+        <div class="flow-step"><strong>1. المياه الزائدة والأملاح بمنطقة الجذور:</strong> مياه الري الزائدة ومياه الغسيل المتسربة أسفل السعة الحقلية.</div>
+        <div class="flow-arrow">⬇</div>
+        <div class="flow-step"><strong>2. المصارف الحقلية / المجمعات الفرعية (Field Drains / Laterals):</strong> مواسير PVC مثقبة معرجة (قطر <strong>80–100 مم</strong>) مدفونة على عمق <strong>1.2–1.5 متر</strong> (أو مصارف حقلية مكشوفة).</div>
+        <div class="flow-arrow">⬇</div>
+        <div class="flow-step"><strong>3. المصارف المجمعة وغرف التفتيش (Collector Drains & Manholes):</strong> مواسير خرسانية أو PVC أكبر (قطر <strong>150–400 مم</strong>) تجمع المياه من عدة مصارف حقلية متوازية وترتبط عبر غرف تفتيش.</div>
+        <div class="flow-arrow">⬇</div>
+        <div class="flow-step"><strong>4. المصارف الرئيسية / العمومية (Main / Carrier Drains):</strong> قنوات مكشوفة كبيرة تنقل مياه الصرف المجمعة من المناطق الزراعية بالكامل.</div>
+        <div class="flow-arrow">⬇</div>
+        <div class="flow-step"><strong>5. محطات طلمبات الصرف والمصب النهائي / إعادة الاستخدام (Pump Stations & Final Outlets):</strong> ترفع المياه (عند انخفاض منسوب المصرف الرئيسي) إلى المصب النهائي (فرع النيل، البحيرات الشمالية، البحر، أو محطات المعالجة والخلط لإعادة الاستخدام الزراعي).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: PROBLEMS -->
+  <div id="sec7" class="section active">
+    <div class="card">
+      <h2>7. المسائل المحلولة والمسائل التدريبية <span class="en">Worked Examples & Practice Problems</span></h2>
+
+      <h3>أولاً: المسائل المحلولة في المحاضرة (Worked Examples)</h3>
+
+      <!-- Worked Example 1 -->
+      <div class="problem-card">
+        <div class="problem-header">
+          <span class="problem-title">مسألة محلولة (1): السعة الحقلية للتربة والماء الميسر الكلي</span>
+          <span class="problem-en">Worked Example 1: Soil Field Capacity & TAW</span>
+        </div>
+        <p style="margin-bottom:0.6rem;">عينة تربة طميية (Loamy soil) مزروعة بمحصول الذرة، توفرت لها البيانات التالية:</p>
+        <div class="given-box">
+          <strong class="sec-lbl">المعطيات (Given):</strong>
+          <div class="given-grid">
+            <div class="given-item">الكثافة الظاهرية للتربة (<span class="math-inline">&gamma;<sub>b</sub></span>) = <strong>1.35 g/cm³</strong></div>
+            <div class="given-item">كثافة الماء (<span class="math-inline">&gamma;<sub>w</sub></span>) = <strong>1.0 g/cm³</strong></div>
+            <div class="given-item">السعة الحقلية الوزنية (<span class="math-inline">W<sub>FC</sub></span>) = <strong>0.22 g/g (22%)</strong></div>
+            <div class="given-item">نقطة الذبول الحجمية (<span class="math-inline">&theta;<sub>WP</sub></span>) = <strong>0.13 m³/m³</strong></div>
+            <div class="given-item">عمق الجذور الفعال (<span class="math-inline">Z<sub>r</sub></span>) = <strong>1.0 m</strong></div>
+          </div>
+        </div>
+        <div class="req-box">
+          <strong>المطلوب (Required):</strong> حساب (أ) السعة الحقلية الحجمية (<span class="math-inline">&theta;<sub>FC</sub></span>)، و (ب) الماء الميسر الكلي (<span class="math-inline">TAW</span>) بالمليمتر وبالمتر المكعب للفدان.
+        </div>
+        <button class="btn" onclick="toggleSol('ex1')">عرض / إخفاء خطوات الحل التفصيلية</button>
+        <div id="ex1" class="solution-box">
+          <div class="step-row">
+            <div class="step-title">الخطوة 1 — حساب السعة الحقلية الحجمية (&theta;<sub>FC</sub>):</div>
+            <div class="step-calc">&theta;<sub>FC</sub> = (&gamma;<sub>b</sub> / &gamma;<sub>w</sub>) &times; W<sub>FC</sub> = (1.35 / 1.0) &times; 0.22 = <strong>0.297 m³/m³</strong> (29.7% by volume)</div>
+          </div>
+          <div class="step-row">
+            <div class="step-title">الخطوة 2 — حساب الماء الميسر الكلي (TAW) بالمليمتر:</div>
+            <div class="step-calc">TAW = 1000 &times; (&theta;<sub>FC</sub> &minus; &theta;<sub>WP</sub>) &times; Z<sub>r</sub> = 1000 &times; (0.297 &minus; 0.130) &times; 1.0 = 1000 &times; 0.167 &times; 1.0 = <strong>167 mm</strong></div>
+          </div>
+          <div class="step-row">
+            <div class="step-title">الخطوة 3 — تحويل العمق إلى حجم مكافئ للفدان (حيث 1 mm = 4.2 m³/feddan):</div>
+            <div class="step-calc">Volume per Feddan = 167 &times; 4.2 = <strong>701.4 m³/feddan</strong></div>
+          </div>
+          <div class="final-ans">
+            <span>النتيجة النهائية (Final Answer):</span>
+            <span class="val">&theta;<sub>FC</sub> = 0.297 m³/m³ &nbsp;|&nbsp; TAW = 167 mm (701.4 m³/feddan)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Worked Example 2 -->
+      <div class="problem-card">
+        <div class="problem-header">
+          <span class="problem-title">مسألة محلولة (2): السعة الحقلية النظرية والفعلية لمعدة زراعية</span>
+          <span class="problem-en">Worked Example 2: Theoretical & Actual Field Capacity</span>
+        </div>
+        <p style="margin-bottom:0.6rem;">جرار زراعي يجر محراثاً حفاراً (Chisel plow) أثناء اختبار حقلي بالبيانات التالية:</p>
+        <div class="given-box">
+          <strong class="sec-lbl">المعطيات (Given):</strong>
+          <div class="given-grid">
+            <div class="given-item">عرض التشغيل (<span class="math-inline">W</span>) = <strong>2.1 m</strong></div>
+            <div class="given-item">السرعة الأمامية (<span class="math-inline">S</span>) = <strong>6.0 km/hr</strong></div>
+            <div class="given-item">المساحة الفعلية المحروثة (<span class="math-inline">A</span>) = <strong>12.0 feddans</strong></div>
+            <div class="given-item">الزمن الكلي للتشغيل (<span class="math-inline">T</span>) = <strong>5.0 hours</strong></div>
+          </div>
+        </div>
+        <div class="req-box">
+          <strong>المطلوب (Required):</strong> حساب (أ) السعة الحقلية النظرية (<span class="math-inline">TFC</span>) بوحدة هكتار/ساعة وفدان/ساعة، (ب) السعة الحقلية الفعلية (<span class="math-inline">AFC</span>) بوحدة فدان/ساعة، (ج) الكفاءة الحقلية (<span class="math-inline">E<sub>f</sub> %</span>).
+        </div>
+        <button class="btn" onclick="toggleSol('ex2')">عرض / إخفاء خطوات الحل التفصيلية</button>
+        <div id="ex2" class="solution-box">
+          <div class="step-row">
+            <div class="step-title">الخطوة 1 — السعة الحقلية النظرية بالهكتار/ساعة (TFC in ha/hr):</div>
+            <div class="step-calc">TFC = (W &times; S) / 10 = (2.1 &times; 6.0) / 10 = 12.6 / 10 = <strong>1.26 ha/hr</strong></div>
+          </div>
+          <div class="step-row">
+            <div class="step-title">الخطوة 2 — السعة الحقلية النظرية بالفدان/ساعة (TFC in feddan/hr):</div>
+            <div class="step-calc">TFC = (W &times; S) / 4.2 = (2.1 &times; 6.0) / 4.2 = 12.6 / 4.2 = <strong>3.00 feddan/hr</strong></div>
+          </div>
+          <div class="step-row">
+            <div class="step-title">الخطوة 3 — السعة الحقلية الفعلية بالفدان/ساعة (AFC):</div>
+            <div class="step-calc">AFC = A / T = 12.0 / 5.0 = <strong>2.40 feddan/hr</strong></div>
+          </div>
+          <div class="step-row">
+            <div class="step-title">الخطوة 4 — الكفاءة الحقلية (E<sub>f</sub> %):</div>
+            <div class="step-calc">E<sub>f</sub> (%) = (AFC / TFC) &times; 100 = (2.40 / 3.00) &times; 100 = <strong>80.0%</strong></div>
+          </div>
+          <div class="final-ans">
+            <span>النتيجة النهائية (Final Answer):</span>
+            <span class="val">TFC = 1.26 ha/hr (3.00 fed/hr) &nbsp;|&nbsp; AFC = 2.40 fed/hr &nbsp;|&nbsp; E<sub>f</sub> = 80%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Worked Example 3 -->
+      <div class="problem-card">
+        <div class="problem-header">
+          <span class="problem-title">مسألة محلولة (3): الاحتياجات المائية للمحصول والاحتياج الكلي للري</span>
+          <span class="problem-en">Worked Example 3: Crop Water & Gross Irrigation Requirement</span>
+        </div>
+        <p style="margin-bottom:0.6rem;">في منتصف الصيف بمنطقة برج العرب لمحصول طماطم في مرحلة منتصف الموسم:</p>
+        <div class="given-box">
+          <strong class="sec-lbl">المعطيات (Given):</strong>
+          <div class="given-grid">
+            <div class="given-item">البخر-نتح المرجعي (<span class="math-inline">ET<sub>o</sub></span>) = <strong>6.5 mm/day</strong></div>
+            <div class="given-item">معامل المحصول (<span class="math-inline">K<sub>c</sub></span>) = <strong>1.15</strong></div>
+            <div class="given-item">المطر الفعال (<span class="math-inline">P<sub>eff</sub></span>) = <strong>0 mm/day</strong></div>
+            <div class="given-item">كفاءة الري بالتنقيط (<span class="math-inline">E<sub>a</sub></span>) = <strong>90% (0.90)</strong></div>
+            <div class="given-item">كفاءة الري السطحي (<span class="math-inline">E<sub>a</sub></span>) = <strong>60% (0.60)</strong></div>
+          </div>
+        </div>
+        <div class="req-box">
+          <strong>المطلوب (Required):</strong> حساب (أ) الاحتياج المائي للمحصول (<span class="math-inline">ET<sub>c</sub></span>)، (ب) الاحتياج الصافي للري (<span class="math-inline">NIR</span>)، (ج) الاحتياج الكلي للري (<span class="math-inline">GIR</span>) بوحدة <span class="math-inline">mm/day</span> و <span class="math-inline">m³/feddan/day</span> تحت الري بالتنقيط مقارنة بالري السطحي.
+        </div>
+        <button class="btn" onclick="toggleSol('ex3')">عرض / إخفاء خطوات الحل التفصيلية</button>
+        <div id="ex3" class="solution-box">
+          <div class="step-row">
+            <div class="step-title">الخطوة 1 — البخر-نتح للمحصول (ET<sub>c</sub>):</div>
+            <div class="step-calc">ET<sub>c</sub> = K<sub>c</sub> &times; ET<sub>o</sub> = 1.15 &times; 6.5 = <strong>7.475 mm/day</strong> (&approx; 7.48 mm/day)</div>
+          </div>
+          <div class="step-row">
+            <div class="step-title">الخطوة 2 — الاحتياج الصافي للري (NIR):</div>
+            <div class="step-calc">NIR = ET<sub>c</sub> &minus; P<sub>eff</sub> = 7.475 &minus; 0 = <strong>7.475 mm/day</strong></div>
+          </div>
+          <div class="step-row">
+            <div class="step-title">الخطوة 3 — الاحتياج الكلي للري بالتنقيط (Drip, E<sub>a</sub> = 0.90):</div>
+            <div class="step-calc">GIR<sub>drip</sub> = 7.475 / 0.90 = <strong>8.31 mm/day</strong> &rarr; 8.31 &times; 4.2 = <strong>34.9 m³/feddan/day</strong></div>
+          </div>
+          <div class="step-row">
+            <div class="step-title">الخطوة 4 — الاحتياج الكلي للري السطحي (Surface, E<sub>a</sub> = 0.60):</div>
+            <div class="step-calc">GIR<sub>surf</sub> = 7.475 / 0.60 = <strong>12.46 mm/day</strong> &rarr; 12.46 &times; 4.2 = <strong>52.3 m³/feddan/day</strong></div>
+          </div>
+          <div class="step-row" style="background:#eff6ff; border-color:#bfdbfe;">
+            <div class="step-title" style="color:#1e40af;">ملاحظة هندسية (Engineering Insight):</div>
+            <div>التحويل من الري السطحي إلى الري بالتنقيط يوفر <span class="math-inline">52.3 &minus; 34.9 = 17.4 m³/feddan</span> يومياً (أي توفير <strong>33%</strong> من المياه).</div>
+          </div>
+          <div class="final-ans">
+            <span>النتيجة النهائية (Final Answer):</span>
+            <span class="val">ET<sub>c</sub> = 7.48 mm/day &nbsp;|&nbsp; Drip GIR = 34.9 m³/fed/day &nbsp;|&nbsp; Surface GIR = 52.3 m³/fed/day</span>
+          </div>
+        </div>
+      </div>
+
+      <h3>ثانياً: مسائل تدريبية للطلاب (Student Practice Problems)</h3>
+
+      <!-- Practice 1 -->
+      <div class="problem-card" style="border-right-color: var(--secondary);">
+        <div class="problem-header">
+          <span class="problem-title">مسألة تدريبية (1): رطوبة التربة والماء الميسر الكلي</span>
+          <span class="problem-en">Problem 1: Soil Water</span>
+        </div>
+        <div class="given-box">
+          <strong class="sec-lbl">المعطيات (Given):</strong>
+          <div class="given-grid">
+            <div class="given-item">نوع التربة: <strong>رملية طميية (Sandy-loam)</strong></div>
+            <div class="given-item">الكثافة الظاهرية (<span class="math-inline">&gamma;<sub>b</sub></span>) = <strong>1.45 g/cm³</strong></div>
+            <div class="given-item">السعة الحقلية الوزنية (<span class="math-inline">W<sub>FC</sub></span>) = <strong>0.16 g/g</strong></div>
+            <div class="given-item">نقطة الذبول الحجمية (<span class="math-inline">&theta;<sub>WP</sub></span>) = <strong>0.09 m³/m³</strong></div>
+            <div class="given-item">عمق الجذور لمحصول الخضار (<span class="math-inline">Z<sub>r</sub></span>) = <strong>0.60 m</strong></div>
+          </div>
+        </div>
+        <div class="req-box">
+          <strong>المطلوب (Required):</strong> احسب السعة الحقلية الحجمية (<span class="math-inline">&theta;<sub>FC</sub></span>) والماء الميسر الكلي (<span class="math-inline">TAW</span>).
+        </div>
+        <button class="btn btn-outline" onclick="toggleSol('pr1')">إظهار / إخفاء الحل</button>
+        <div id="pr1" class="solution-box">
+          <div class="step-row">
+            <div class="step-title">1. حساب السعة الحقلية الحجمية (&theta;<sub>FC</sub>):</div>
+            <div class="step-calc">&theta;<sub>FC</sub> = (&gamma;<sub>b</sub> / &gamma;<sub>w</sub>) &times; W<sub>FC</sub> = (1.45 / 1.0) &times; 0.16 = <strong>0.232 m³/m³</strong></div>
+          </div>
+          <div class="step-row">
+            <div class="step-title">2. حساب الماء الميسر الكلي (TAW):</div>
+            <div class="step-calc">TAW = 1000 &times; (&theta;<sub>FC</sub> &minus; &theta;<sub>WP</sub>) &times; Z<sub>r</sub> = 1000 &times; (0.232 &minus; 0.09) &times; 0.60 = 1000 &times; 0.142 &times; 0.60 = <strong>85.2 mm</strong></div>
+          </div>
+          <div class="final-ans">
+            <span>النتيجة النهائية:</span>
+            <span class="val">&theta;<sub>FC</sub> = 0.232 m³/m³ &nbsp;|&nbsp; TAW = 85.2 mm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practice 2 -->
+      <div class="problem-card" style="border-right-color: var(--secondary);">
+        <div class="problem-header">
+          <span class="problem-title">مسألة تدريبية (2): السعة الحقلية لرشاشة حقلية</span>
+          <span class="problem-en">Problem 2: Machinery Field Capacity</span>
+        </div>
+        <div class="given-box">
+          <strong class="sec-lbl">المعطيات (Given):</strong>
+          <div class="given-grid">
+            <div class="given-item">نوع المعدة: <strong>رشاشة حقلية (Boom sprayer)</strong></div>
+            <div class="given-item">عرض التشغيل (<span class="math-inline">W</span>) = <strong>10.5 m</strong></div>
+            <div class="given-item">السرعة الأمامية (<span class="math-inline">S</span>) = <strong>8.0 km/hr</strong></div>
+            <div class="given-item">الكفاءة الحقلية (<span class="math-inline">E<sub>f</sub></span>) = <strong>75% (0.75)</strong></div>
+          </div>
+        </div>
+        <div class="req-box">
+          <strong>المطلوب (Required):</strong> أوجد السعة الحقلية النظرية (<span class="math-inline">TFC</span>) والسعة الحقلية الفعلية (<span class="math-inline">AFC</span>) بكل من وحدة <span class="math-inline">ha/hr</span> و <span class="math-inline">feddan/hr</span>.
+        </div>
+        <button class="btn btn-outline" onclick="toggleSol('pr2')">إظهار / إخفاء الحل</button>
+        <div id="pr2" class="solution-box">
+          <div class="step-row">
+            <div class="step-title">1. السعة الحقلية النظرية (TFC):</div>
+            <div class="step-calc">
+              TFC (ha/hr) = (10.5 &times; 8.0) / 10 = 84 / 10 = <strong>8.4 ha/hr</strong><br>
+              TFC (fed/hr) = (10.5 &times; 8.0) / 4.2 = 84 / 4.2 = <strong>20.0 feddan/hr</strong>
+            </div>
+          </div>
+          <div class="step-row">
+            <div class="step-title">2. السعة الحقلية الفعلية (AFC = TFC &times; E<sub>f</sub>):</div>
+            <div class="step-calc">
+              AFC (ha/hr) = 8.4 &times; 0.75 = <strong>6.3 ha/hr</strong><br>
+              AFC (fed/hr) = 20.0 &times; 0.75 = <strong>15.0 feddan/hr</strong>
+            </div>
+          </div>
+          <div class="final-ans">
+            <span>النتيجة النهائية:</span>
+            <span class="val">TFC = 8.4 ha/hr (20.0 fed/hr) &nbsp;|&nbsp; AFC = 6.3 ha/hr (15.0 fed/hr)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practice 3 -->
+      <div class="problem-card" style="border-right-color: var(--secondary);">
+        <div class="problem-header">
+          <span class="problem-title">مسألة تدريبية (3): الاحتياجات المائية لحقل قمح</span>
+          <span class="problem-en">Problem 3: Crop Water Requirements</span>
+        </div>
+        <div class="given-box">
+          <strong class="sec-lbl">المعطيات (Given):</strong>
+          <div class="given-grid">
+            <div class="given-item">البخر-نتح المرجعي (<span class="math-inline">ET<sub>o</sub></span>) = <strong>4.2 mm/day</strong></div>
+            <div class="given-item">معامل المحصول للقمح (<span class="math-inline">K<sub>c</sub></span>) = <strong>1.10</strong></div>
+            <div class="given-item">المطر الفعال (<span class="math-inline">P<sub>eff</sub></span>) = <strong>0.5 mm/day</strong></div>
+            <div class="given-item">كفاءة نظام الرش المحوري (<span class="math-inline">E<sub>a</sub></span>) = <strong>80% (0.80)</strong></div>
+          </div>
+        </div>
+        <div class="req-box">
+          <strong>المطلوب (Required):</strong> احسب <span class="math-inline">ET<sub>c</sub></span> و <span class="math-inline">NIR</span> و <span class="math-inline">GIR</span> (بوحدة <span class="math-inline">mm/day</span> وبوحدة <span class="math-inline">m³/feddan/day</span>).
+        </div>
+        <button class="btn btn-outline" onclick="toggleSol('pr3')">إظهار / إخفاء الحل</button>
+        <div id="pr3" class="solution-box">
+          <div class="step-row">
+            <div class="step-title">1. الاحتياج المائي للمحصول (ET<sub>c</sub>):</div>
+            <div class="step-calc">ET<sub>c</sub> = K<sub>c</sub> &times; ET<sub>o</sub> = 1.10 &times; 4.2 = <strong>4.62 mm/day</strong></div>
+          </div>
+          <div class="step-row">
+            <div class="step-title">2. الاحتياج الصافي للري (NIR):</div>
+            <div class="step-calc">NIR = ET<sub>c</sub> &minus; P<sub>eff</sub> = 4.62 &minus; 0.5 = <strong>4.12 mm/day</strong></div>
+          </div>
+          <div class="step-row">
+            <div class="step-title">3. الاحتياج الكلي للري (GIR):</div>
+            <div class="step-calc">
+              GIR (mm/day) = NIR / E<sub>a</sub> = 4.12 / 0.80 = <strong>5.15 mm/day</strong><br>
+              GIR (m³/fed/day) = 5.15 &times; 4.2 = <strong>21.63 m³/feddan/day</strong>
+            </div>
+          </div>
+          <div class="final-ans">
+            <span>النتيجة النهائية:</span>
+            <span class="val">ET<sub>c</sub> = 4.62 mm/day &nbsp;|&nbsp; NIR = 4.12 mm/day &nbsp;|&nbsp; GIR = 5.15 mm/day = 21.63 m³/fed/day</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 8: GLOSSARY -->
+  <div id="sec8" class="section active">
+    <div class="card secondary">
+      <h2>8. قاموس المصطلحات الثنائي اللغة <span class="en">Bilingual Engineering Glossary</span></h2>
+      <input type="text" id="glossarySearch" onkeyup="filterGlossary()" placeholder="ابحث بالعربي أو الإنجليزي (مثال: Transpiration أو الغدق أو TFC)...">
+      <div class="term-grid" id="glossaryList"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 9: QUIZ -->
+  <div id="sec9" class="section active">
+    <div class="card accent">
+      <h2>9. بنك الأسئلة والاختبار التفاعلي العشوائي <span class="en">Interactive Practice Quiz</span></h2>
+      <p>اختبر فهمك للمفاهيم والنسب والقوانين (يتم خلط الأسئلة والخيارات عشوائياً في كل مرة):</p>
+      <button class="btn" onclick="renderQuiz()">إعادة توليد وخلط الأسئلة 🔀</button>
+      <div id="quizContainer" style="margin-top:1rem;"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Navigation Tabs
+function showTab(id, btn) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const sections = document.querySelectorAll('.section');
+  if (id === 'all') {
+    sections.forEach(s => s.classList.add('active'));
+  } else {
+    sections.forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+}
+
+// Toggle Solutions
+function toggleSol(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+}
+
+// Glossary Data
+const terms = [
+  { en: "Transpiration", ar: "النتح", desc: "خروج أكثر من 95% من الماء الممتص كبخار عبر ثغور الأوراق." },
+  { en: "Photosynthesis", ar: "التمثيل الضوئي", desc: "تفاعل الماء مع ثاني أكسيد الكربون في وجود الضوء لتكوين الجلوكوز." },
+  { en: "Turgor Pressure", ar: "ضغط الامتلاء", desc: "الضغط الهيدروليكي داخل فجوات الخلايا النباتية للحفاظ على انتصاب الساق." },
+  { en: "Stomata", ar: "الثغور", desc: "مسام مجهرية في الأوراق يحدث من خلالها تبخر الماء وتبادل الغازات." },
+  { en: "Seed Germination / Imbibition", ar: "إنبات البذور / التشرب", desc: "امتصاص البذرة الجافة للماء لتليين الغلاف وتنشيط الإنزيمات." },
+  { en: "Conventional Water Resources", ar: "الموارد المائية التقليدية", desc: "تبلغ 59.25 مليار م³/سنة في مصر (النيل، الجوفية العميقة، الأمطار، التحلية)." },
+  { en: "Irrigation", ar: "الري", desc: "الإضافة الصناعية المتحكم بها للمياه إلى التربة الزراعية." },
+  { en: "Leaching", ar: "غسيل الأملاح", desc: "إضافة مياه لغسل الأملاح الذائبة الزائدة أسفل منطقة الجذور." },
+  { en: "Fertigation", ar: "التسميد مع مياه الري", desc: "حقن الأسمدة الذائبة مباشرة مع مياه الري عبر وحدة التحكم." },
+  { en: "Surface Irrigation (Basin, Furrow, Border)", ar: "الري السطحي (حوضي، خطوط، شرائح)", desc: "ري يعتمد على الجاذبية وكفاءته 50%–65%." },
+  { en: "Sprinkler Irrigation / Center Pivot", ar: "الري بالرش / الري المحوري", desc: "رش الماء تحت ضغط كالمطر وكفاءته 70%–85%." },
+  { en: "Drip / Trickle Irrigation", ar: "الري بالتنقيط", desc: "توصيل بطيء (2–8 لتر/ساعة) لمنطقة الجذور بكفاءة 85%–95%." },
+  { en: "Subsurface Irrigation (SDI)", ar: "الري تحت السطحي", desc: "خراطيم مدفونة أو تحكم في الماء الأرضي بكفاءة 85%–95%." },
+  { en: "Control Head", ar: "وحدة التحكم الرئيسية", desc: "تضم الفلاتر، العدادات، المحابس، ووحدة التسميد بعد الطلمبة مباشرة." },
+  { en: "Mainline / Sub-mainlines / Manifolds / Laterals", ar: "الخط الرئيسي / تحت الرئيسي / التوزيع / الفرعي", desc: "تدرج شبكة مواسير نقل وتوزيع المياه حتى خراطيم 16–20 مم." },
+  { en: "Saturation", ar: "التشبع", desc: "امتلاء جميع مسام التربة بالماء بعد الري الغزير." },
+  { en: "Soil Field Capacity (FC)", ar: "السعة الحقلية للتربة", desc: "الماء المحتجز في المسام الشعرية ضد الجاذبية عند شد -0.33 بار." },
+  { en: "Permanent Wilting Point (PWP)", ar: "نقطة الذبول الدائم", desc: "الحد الأدنى للرطوبة عند شد -15 بار حيث يعجز النبات عن الامتصاص." },
+  { en: "Total Available Water (TAW)", ar: "الماء الميسر الكلي", desc: "الفرق بين السعة الحقلية ونقطة الذبول الدائم في منطقة الجذور." },
+  { en: "Readily Available Water (RAW)", ar: "الماء الميسر السهل", desc: "الجزء المسموح باستنزافه بسهولة دون إجهاد النبات (p × TAW)." },
+  { en: "Bulk Density (γb)", ar: "الكثافة الظاهرية للتربة", desc: "كتلة التربة الجافة مقسومة على حجمها الكلي (g/cm³)." },
+  { en: "Theoretical Field Capacity (TFC)", ar: "السعة الحقلية النظرية للمعدة", desc: "أقصى مساحة تغطيها المعدة في الساعة نظرياً دون فواقد زمنية." },
+  { en: "Actual Field Capacity (AFC)", ar: "السعة الحقلية الفعلية للمعدة", desc: "المساحة الفعلية المنجزة مقسومة على الزمن الكلي للتشغيل." },
+  { en: "Field Efficiency (Ef)", ar: "الكفاءة الحقلية للمعدة", desc: "نسبة السعة الحقلية الفعلية إلى النظرية (غالباً 65%–85%)." },
+  { en: "Evapotranspiration (ET)", ar: "البخر-نتح", desc: "مجموع التبخر من التربة والنتح من أوراق النبات." },
+  { en: "Reference Evapotranspiration (ETo)", ar: "البخر-نتح المرجعي", desc: "البخر-نتح من مسطح عشب قياسي ويعبر عن ظروف الطقس." },
+  { en: "Crop Coefficient (Kc)", ar: "معامل المحصول", desc: "معامل يضبط ETo حسب نوع المحصول ومرحلة نموه." },
+  { en: "Net & Gross Irrigation Requirement (NIR & GIR)", ar: "الاحتياج الصافي والكلي للري", desc: "الصافي بعد خصم المطر الفعال، والكلي بعد القسمة على كفاءة الري." },
+  { en: "Waterlogging", ar: "الغدق", desc: "تشبع منطقة الجذور بالماء وطرد الأكسجين مما يخنق الجذور." },
+  { en: "Soil Salinization", ar: "تملح التربة", desc: "تراكم الأملاح على السطح نتيجة تبخر الماء الأرضي المرتفع." },
+  { en: "Subsurface / Tile Drainage", ar: "الصرف المغطى", desc: "مواسير مثقبة مدفونة محاطة بفلتر لصرف المياه الزائدة دون فقد أرض." },
+  { en: "Field / Collector / Main Drains", ar: "المصارف الحقلية / المجمعة / الرئيسية", desc: "تدرج شبكة الصرف الزراعي وصولاً لمحطات الطلمبات والمصب." }
+];
+
+function renderGlossary(list) {
+  const container = document.getElementById('glossaryList');
+  container.innerHTML = list.map(t => `
+    <div class="term-item">
+      <div class="en-term">${t.en}</div>
+      <div class="ar-term">${t.ar}</div>
+      <div class="desc">${t.desc}</div>
+    </div>
+  `).join('');
+}
+
+function filterGlossary() {
+  const q = document.getElementById('glossarySearch').value.toLowerCase();
+  const filtered = terms.filter(t => t.en.toLowerCase().includes(q) || t.ar.includes(q) || t.desc.includes(q));
+  renderGlossary(filtered);
+}
+renderGlossary(terms);
+
+// Quiz Bank
+const quizBank = [
+  {
+    q: "ما هي نسبة الماء المفقود عبر عملية النتح (Transpiration) من إجمالي الماء الذي يمتصه النبات؟",
+    opts: ["أكثر من 95%", "50% – 65%", "40% – 50%", "80% – 90%"],
+    ans: 0
+  },
+  {
+    q: "كم يبلغ إجمالي الموارد المائية العذبة التقليدية في مصر وفقاً لاستراتيجية وزارة الموارد المائية والري؟",
+    opts: ["59.25 مليار م³/سنة", "55.50 مليار م³/سنة", "80.00 مليار م³/سنة", "20.00 مليار م³/سنة"],
+    ans: 0
+  },
+  {
+    q: "ما هي كفاءة الإضافة النموذجية (Application Efficiency) لنظام الري بالتنقيط والري تحت السطحي؟",
+    opts: ["85% – 95%", "70% – 85%", "50% – 65%", "40% – 55%"],
+    ans: 0
+  },
+  {
+    q: "تُقاس السعة الحقلية للتربة (Soil Field Capacity) عادةً عند شد رطوبي يساوي:",
+    opts: ["-0.33 بار (-1/3 atm)", "-15 بار", "-1.5 بار", "0.0 بار (التشبع)"],
+    ans: 0
+  },
+  {
+    q: "ما هو المعامل الثابت في المقام لحساب السعة الحقلية النظرية للمعدة (TFC) بوحدة فدان/ساعة؟",
+    opts: ["4.2", "10", "1000", "1.35"],
+    ans: 0
+  },
+  {
+    q: "1 مليمتر من عمق مياه الري يعادل كم متراً مكعباً للفدان الواحد؟",
+    opts: ["4.2 م³/فدان", "10 م³/فدان", "1.0 م³/فدان", "42 م³/فدان"],
+    ans: 0
+  },
+  {
+    q: "أي من مكونات شبكة الري الحديثة يقع مباشرة بعد وحدة الضخ ويحتوي على الفلاتر ووحدة التسميد؟",
+    opts: ["وحدة التحكم الرئيسية (Control Head)", "الخطوط الفرعية (Laterals)", "الخط الرئيسي (Mainline)", "المصارف المجمعة (Collector Drains)"],
+    ans: 0
+  },
+  {
+    q: "ما هو العمق الآمن الذي يهدف الصرف الزراعي لخفض منسوب الماء الأرضي إليه؟",
+    opts: ["1.0 – 1.5 متر", "0.2 – 0.4 متر", "3.0 – 5.0 متر", "16 – 20 مم"],
+    ans: 0
+  },
+  {
+    q: "في أي مرحلة نمو يبلغ معامل المحصول (Kc) ذروته (حوالي 1.05 – 1.20)؟",
+    opts: ["مرحلة منتصف الموسم (Mid-Season Stage)", "مرحلة البداية (Initial Stage)", "مرحلة النضج والحصاد (Late-Season)", "مرحلة إنبات البذور"],
+    ans: 0
+  },
+  {
+    q: "ماذا يُسمى تشبع مسام منطقة الجذور بالماء وطرد الأكسجين مما يسبب اختناق الجذور؟",
+    opts: ["الغدق (Waterlogging)", "تملح التربة (Salinization)", "التشرب (Imbibition)", "النتح (Transpiration)"],
+    ans: 0
+  }
+];
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  const shuffled = [...quizBank].sort(() => Math.random() - 0.5);
+  container.innerHTML = shuffled.map((item, idx) => {
+    const optsWithFlag = item.opts.map((text, i) => ({ text, isCorrect: i === item.ans }))
+                                  .sort(() => Math.random() - 0.5);
+    return `
+      <div class="quiz-q">
+        <strong>س${idx + 1}: ${item.q}</strong>
+        <div style="margin-top:0.6rem;">
+          ${optsWithFlag.map(o => `
+            <button class="quiz-opt" onclick="checkAns(this, ${o.isCorrect})">${o.text}</button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function checkAns(btn, isCorrect) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll('button').forEach(b => b.disabled = true);
+  if (isCorrect) {
+    btn.classList.add('correct');
+    btn.innerHTML += ' ✅ (إجابة صحيحة)';
+  } else {
+    btn.classList.add('wrong');
+    btn.innerHTML += ' ❌ (إجابة خاطئة)';
+  }
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
