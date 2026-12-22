@@ -45,6 +45,19 @@
     }
     return String(val) === String(ans);
   }
+  function answered(row) {
+    if (row.getAttribute('data-type') === 'num' && row.getAttribute('data-fq-verified') !== '1') return false;
+    var v = valueOf(row);
+    return v !== '' && v !== null && typeof v !== 'undefined';
+  }
+  function verify(row) {
+    row.setAttribute('data-fq-verified', '1');
+    paint(row);
+    var saved = load();
+    var i = rows().indexOf(row);
+    if (i > -1) { saved[i] = valueOf(row); save(saved); }
+    live();
+  }
   function markButtons(row, ok) {
     var ans = row.getAttribute('data-ans');
     var pick = row.getAttribute('data-pick');
@@ -63,6 +76,11 @@
     if (!c) return null;
     row.classList.remove('fq-ok', 'fq-bad');
     var val = valueOf(row);
+    if (row.getAttribute('data-type') === 'num' && row.getAttribute('data-fq-verified') !== '1') {
+      picks(row).forEach(function (b) { b.classList.remove('sel', 'right', 'wrong'); });
+      c.textContent = '';
+      return null;
+    }
     var ok = isRight(row, val);
     markButtons(row, ok);
     if (ok === null) { c.textContent = ''; return null; }
@@ -81,7 +99,7 @@
       var ok = isRight(r, valueOf(r));
       var topic = r.getAttribute('data-topic') || 'عام';
       if (!topics[topic]) topics[topic] = { right: 0, total: 0, lesson: r.getAttribute('data-lesson') };
-      if (ok === null) return;
+      if (!answered(r) || ok === null) return;
       done++;
       topics[topic].total++;
       if (ok) { right++; topics[topic].right++; }
@@ -92,6 +110,17 @@
     var t = tally();
     var el = document.querySelector('[data-fq-live]');
     if (el) el.textContent = t.done + ' من ' + t.total + ' مجاوب';
+    document.querySelectorAll('[data-fq-sec]').forEach(function (sec) {
+      var key = sec.getAttribute('data-fq-sec');
+      var box = document.querySelector('[data-fq-count="' + key + '"]');
+      if (!box) return;
+      var rs = sec.querySelectorAll('[data-fq-row]');
+      var done = 0;
+      Array.prototype.forEach.call(rs, function (r) {
+        if (answered(r)) done++;
+      });
+      box.textContent = done + ' / ' + rs.length;
+    });
   }
   function result() {
     var box = document.querySelector('[data-fq-result]');
@@ -155,6 +184,12 @@
       live();
       return;
     }
+    var vbtn = e.target.closest ? e.target.closest('[data-fq-vcheck]') : null;
+    if (vbtn) {
+      var vrow = vbtn.closest('[data-fq-row]');
+      if (vrow) verify(vrow);
+      return;
+    }
     if (e.target.closest && e.target.closest('[data-fq-check]')) {
       rows().forEach(paint);
       result();
@@ -165,6 +200,7 @@
     if (e.target.closest && e.target.closest('[data-fq-reset]')) {
       rows().forEach(function (r) {
         r.removeAttribute('data-pick');
+        r.removeAttribute('data-fq-verified');
         var f = field(r);
         if (f) f.value = '';
         var c = cell(r);
@@ -178,17 +214,36 @@
       live();
     }
   });
-  document.addEventListener('change', function (e) {
-    var f = e.target.closest ? e.target.closest('[data-fq-input]') : null;
-    if (!f) return;
+  function onEdit(f) {
     var row = f.closest('[data-fq-row]');
     if (!row) return;
-    paint(row);
+    if (row.getAttribute('data-fq-verified') === '1') {
+      row.removeAttribute('data-fq-verified');
+      var c = cell(row);
+      if (c) c.textContent = '';
+      row.classList.remove('fq-ok', 'fq-bad');
+    }
     var saved = load();
     var i = rows().indexOf(row);
     if (f.value) saved[i] = f.value; else delete saved[i];
     save(saved);
     live();
+  }
+  document.addEventListener('input', function (e) {
+    var f = e.target.closest ? e.target.closest('[data-fq-input]') : null;
+    if (f) onEdit(f);
+  });
+  document.addEventListener('change', function (e) {
+    var f = e.target.closest ? e.target.closest('[data-fq-input]') : null;
+    if (f) onEdit(f);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    var f = e.target.closest ? e.target.closest('[data-fq-input]') : null;
+    if (!f) return;
+    e.preventDefault();
+    var row = f.closest('[data-fq-row]');
+    if (row) verify(row);
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restore);
   else restore();
