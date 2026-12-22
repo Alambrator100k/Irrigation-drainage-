@@ -1053,6 +1053,45 @@ tr.fq-ok { background: rgba(47, 158, 107, .07); }
 tr.fq-bad { background: rgba(217, 83, 79, .07); }
 .fq-unit { font-size: .74rem; color: var(--muted); }
 
+/* ---------- تدريب الفاينل: كروت بأزرار خيارات تحت كل سؤال ---------- */
+.fq-list { display: grid; gap: .7rem; }
+.fq-item { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); padding: .85rem .9rem; }
+.fq-item.fq-ok { border-color: rgba(47, 158, 107, .45); background: rgba(47, 158, 107, .06); }
+.fq-item.fq-bad { border-color: rgba(217, 83, 79, .45); background: rgba(217, 83, 79, .06); }
+.fq-head { display: flex; gap: .55rem; align-items: flex-start; font-size: .9rem; font-weight: 600; color: var(--ink); }
+.fq-head .fq-n { flex: none; font-family: var(--mono); font-size: .78rem; color: var(--muted); padding-top: .15em; }
+.fq-qt { min-width: 0; overflow-wrap: anywhere; }
+.fq-choices { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+.fq-opt { display: inline-flex; align-items: baseline; gap: .4rem; max-width: 100%; padding: .4rem .65rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink); font-family: inherit; font-size: .82rem; line-height: 1.55; cursor: pointer; text-align: start; overflow-wrap: anywhere; word-break: break-word; transition: border-color .15s, background .15s; }
+.fq-opt .fq-k { flex: none; font-family: var(--mono); font-weight: 700; color: var(--muted); }
+.fq-opt .fq-t { min-width: 0; }
+.fq-opt:hover { border-color: var(--accent-line); }
+.fq-opt.sel { border-color: var(--accent-line); background: rgba(79, 179, 217, .15); }
+.fq-opt.sel .fq-k { color: var(--accent); }
+.fq-opt.right { border-color: #2f9e6b; background: rgba(47, 158, 107, .18); }
+.fq-opt.right .fq-k { color: #2f9e6b; }
+.fq-opt.wrong { border-color: #d9534f; background: rgba(217, 83, 79, .18); }
+.fq-opt.wrong .fq-k { color: #d9534f; }
+.fq-foot { margin-top: .55rem; }
+.fq-foot .fq-res { font-weight: 700; font-size: .82rem; white-space: normal; text-align: start; }
+.fq-item.fq-ok .fq-res { color: #2f9e6b; }
+.fq-item.fq-bad .fq-res { color: #d9534f; }
+.fq-choices input[type=number] { width: 100%; max-width: 220px; padding: .45rem .55rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-family: inherit; font-size: .9rem; }
+.fq-badge { flex: none; font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--accent); background: rgba(79, 179, 217, .14); border: 1px solid var(--accent-line); border-radius: 999px; padding: .1rem .5rem; white-space: nowrap; }
+.fq-num .fq-qt { font-weight: 700; }
+.fq-given { display: flex; flex-wrap: wrap; gap: .15rem .8rem; margin: .6rem 0 0; font-size: .78rem; line-height: 1.85; color: var(--muted); overflow-wrap: anywhere; }
+.fq-given .fq-g { min-width: 0; }
+.fq-given .fq-g b { color: var(--ink-2); font-weight: 600; }
+.fq-ask { margin: .4rem 0 0; font-size: .86rem; font-weight: 600; color: var(--ink); }
+.fq-answer { display: flex; align-items: center; justify-content: flex-start; gap: .45rem; margin-top: .7rem; flex-wrap: wrap; }
+.fq-answer input[type=number] { flex: 0 0 auto; width: 150px; max-width: 60%; padding: .5rem .55rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-family: inherit; font-size: .95rem; direction: ltr; text-align: left; }
+.fq-answer .fq-unit { flex: none; font-family: var(--mono); font-size: .78rem; color: var(--muted); direction: ltr; white-space: nowrap; }
+@media (max-width: 760px) {
+  .fq-choices { flex-direction: column; align-items: stretch; }
+  .fq-opt { width: 100%; border-radius: 10px; }
+  .fq-item { padding: .75rem .7rem; }
+}
+
 /* ---------- جدول التقاطع على الموبايل: جدول بدل الرسم ---------- */
 .wide-only { display: block; }
 .narrow-only { display: none; }
