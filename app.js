@@ -583,7 +583,8 @@
     mach: { ar: 'سعة المعدات', en: 'Machinery capacity', lessons: [6] },
     water: { ar: 'الاحتياجات المائية', en: 'Crop water needs', lessons: [7] },
     drain: { ar: 'الصرف الزراعي', en: 'Drainage', lessons: [8] },
-    calc: { ar: 'المسائل والحسابات', en: 'Problems & calculations', lessons: [9, 10] }
+    calc: { ar: 'المسائل والحسابات', en: 'Problems & calculations', lessons: [9, 10] },
+    cwr: { ar: 'الاحتياج المائي المتقدم', en: 'Applied crop water & final review', lessons: [11, 12, 13, 14, 15] }
   };
   var quizState = { list: [], answers: {}, submitted: false, lang: 'ar' };
 

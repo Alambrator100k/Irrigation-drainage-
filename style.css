@@ -1029,3 +1029,26 @@ body.hide-lang .pronunciation-text { display: none; }
 .lesson-content .given-list { margin: .2rem 0 .6rem; }
 .lesson-content .given-list li { margin: .2rem 0; }
 body.reduce-motion .lesson-content details.sol > summary::before { transition: none; }
+
+/* ---------- جدول تدريب الفاينل ---------- */
+.fq-wrap { margin: 1.4rem 0; }
+.fq-bar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-bottom: .9rem; }
+.fq-live { font-family: var(--mono); font-size: .82rem; color: var(--muted); margin-inline-start: auto; }
+.fq-result { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); padding: 1rem 1.1rem; margin-bottom: 1rem; }
+.fq-result h4 { margin: 0 0 .35rem; font-size: .9rem; color: var(--muted); }
+.fq-score { font-size: 1.6rem; font-weight: 800; letter-spacing: -.01em; }
+.fq-weak { margin-top: .7rem; }
+.fq-weak ul { margin: .35rem 0 0; padding-inline-start: 1.1em; font-size: .88rem; }
+.fq-weak li { margin-bottom: .3rem; }
+.fq-table { font-size: .86rem; }
+.fq-table td { vertical-align: middle; }
+.fq-table th { white-space: nowrap; }
+.fq-n { font-family: var(--mono); color: var(--muted); white-space: nowrap; font-size: .78rem; }
+.fq-opts { font-size: .78rem; color: var(--muted); margin-top: .25rem; line-height: 1.65; }
+.fq-in select, .fq-in input { width: 100%; min-width: 72px; padding: .4rem .45rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font-family: inherit; font-size: .85rem; }
+.fq-res { text-align: center; font-weight: 700; white-space: nowrap; font-size: .82rem; }
+tr.fq-ok .fq-res { color: #2f9e6b; }
+tr.fq-bad .fq-res { color: #d9534f; }
+tr.fq-ok { background: rgba(47, 158, 107, .07); }
+tr.fq-bad { background: rgba(217, 83, 79, .07); }
+.fq-unit { font-size: .74rem; color: var(--muted); }
