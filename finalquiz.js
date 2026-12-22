@@ -74,14 +74,22 @@
     var box = document.querySelector('[data-fq-result]');
     if (!box) return;
     var t = tally();
-    var pct = t.total ? Math.round(t.right / t.total * 100) : 0;
+    var pct = t.done ? Math.round(t.right / t.done * 100) : 0;
     var weak = Object.keys(t.topics).filter(function (k) {
       var x = t.topics[k];
       return x.total > 0 && x.right / x.total < 0.7;
     });
     var msg = pct >= 85 ? 'ممتاز — جاهز للفاينل' : pct >= 70 ? 'كويس، بس فيه نقط محتاجة مراجعة' : 'محتاج تراجع الدروس اللي تحت تاني';
-    var html = '<h4>نتيجتك</h4><div class="fq-score">' + t.right + ' من ' + t.total + ' · ' + pct + '%</div>' +
-      '<p style="margin:.4rem 0 0">' + msg + (t.done < t.total ? ' · لسه فيه ' + (t.total - t.done) + ' سؤال مش مجاوب' : '') + '</p>';
+    var html = '<h4>نتيجتك</h4>';
+    if (!t.done) {
+      html += '<div class="fq-score">لسه ما جاوبتش</div><p style="margin:.4rem 0 0">اختار إجابتك في الجدول الأول، والتصحيح بيظهر جنب كل سؤال على طول.</p>';
+    } else if (t.done < t.total) {
+      html += '<div class="fq-score">صح ' + t.right + ' من ' + t.done + ' جاوبتهم · ' + pct + '%</div>' +
+        '<p style="margin:.4rem 0 0">' + msg + ' · لسه فيه ' + (t.total - t.done) + ' سؤال من ' + t.total + ' مش مجاوب</p>';
+    } else {
+      html += '<div class="fq-score">' + t.right + ' من ' + t.total + ' · ' + pct + '%</div>' +
+        '<p style="margin:.4rem 0 0">' + msg + '</p>';
+    }
     if (weak.length) {
       html += '<div class="fq-weak"><b>نقط الضعف:</b><ul>';
       weak.forEach(function (k) {

@@ -1052,3 +1052,16 @@ tr.fq-bad .fq-res { color: #d9534f; }
 tr.fq-ok { background: rgba(47, 158, 107, .07); }
 tr.fq-bad { background: rgba(217, 83, 79, .07); }
 .fq-unit { font-size: .74rem; color: var(--muted); }
+
+/* ---------- جدول التقاطع على الموبايل: جدول بدل الرسم ---------- */
+.wide-only { display: block; }
+.narrow-only { display: none; }
+@media (max-width: 760px) {
+  .wide-only { display: none; }
+  .narrow-only { display: block; }
+  .matrix-mobile table { font-size: .82rem; }
+  .matrix-mobile th { font-size: .76rem; white-space: nowrap; }
+  .matrix-mobile td { text-align: center; font-weight: 700; }
+  .matrix-mobile td.mt-phase { text-align: start; font-weight: 600; font-size: .74rem; }
+  .matrix-mobile .mt-d { font-weight: 400; color: var(--muted); font-size: .72rem; }
+}
