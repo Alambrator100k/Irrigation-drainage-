@@ -83,6 +83,8 @@
     if (m1) return 'Start lesson ' + (m1[1] || '') + ' — ' + ((DICT && DICT[m1[2]]) || m1[2]);
     var m2 = s.match(/^كمّل من الدرس\s*(\d+)\s*—\s*(.+)$/);
     if (m2) return 'Continue from lesson ' + m2[1] + ' — ' + ((DICT && DICT[m2[2]]) || m2[2]);
+    var crumb = s.match(/^الدرس\s*(\d+)\s*:\s*(.+)$/);
+    if (crumb) return 'Lesson ' + crumb[1] + ': ' + ((DICT && DICT[crumb[2]]) || crumb[2]);
     var sc = s.match(/^من\s*(\d+)\s*·\s*جاوبت\s*(\d+)\s*من\s*(\d+)$/);
     if (sc) return 'You answered ' + sc[2] + ' of ' + sc[1];
     var plain = normDigits(s);
