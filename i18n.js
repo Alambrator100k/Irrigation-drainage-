@@ -32,14 +32,37 @@
   var RULES = [
     [/^الدرس\s+(\d+)\s+من\s+(\d+)$/, 'Lesson $1 of $2'],
     [/^الدرس\s+(\d+)$/, 'Lesson $1'],
+    [/^ابدأ الدرس\s+(\d+)$/, 'Start lesson $1'],
+    [/^ابدأ من هنا$/, 'Start here'],
     [/^(\d+)\s*دقايق\s*قراءة$/, '$1 min read'],
     [/^(\d+)\s*دقايق$/, '$1 min'],
     [/^(\d+)\s*دقيقة$/, '$1 min'],
+    [/^(\d+)\s*سؤال تفاعلي$/, '$1 interactive questions'],
+    [/^سؤال تفاعلي\s*(\d+)$/, '$1 interactive questions'],
+    [/^(\d+)\s*أسئلة تفاعلية$/, '$1 interactive questions'],
+    [/^(\d+)\s*مخطط(ات)?$/, '$1 charts'],
+    [/^مخططات\s*(\d+)$/, '$1 charts'],
+    [/^(\d+)\s*مصطلح(ات)?$/, '$1 terms'],
     [/^(\d+)\s*سؤال$/, '$1 questions'],
     [/^(\d+)\s*أسئلة$/, '$1 questions'],
-    [/^(\d+)\s*مصطلح$/, '$1 terms'],
-    [/^(\d+)\s*درس$/, '$1 lessons']
+    [/^(\d+)\s*درس$/, '$1 lessons'],
+    [/^(\d+)\s*دروس$/, '$1 lessons'],
+    [/^(\d+)\s*قانون$/, '$1 formulas'],
+    [/^(\d+)\s*قوانين$/, '$1 formulas'],
+    [/^جاوبت\s*(\d+)\s*\/\s*(\d+)\s*من\s*(\d+)$/, 'Answered $1 / $2 of $3'],
+    [/^(\d+)\s*من\s*(\d+)$/, '$1 of $2'],
+    [/^من\s*(\d+)$/, 'of $1'],
+    [/^(\d+)\s*درس مكتمل$/, '$1 lessons done'],
+    [/^(\d+)\s*درس مكتمل\s*·\s*(\d+)%$/, '$1 lessons done · $2%']
   ];
+
+  function normDigits(s) {
+    return (s || '').replace(/[\u0660-\u0669]/g, function (d) {
+      return String.fromCharCode(d.charCodeAt(0) - 0x0660 + 48);
+    }).replace(/[\u06F0-\u06F9]/g, function (d) {
+      return String.fromCharCode(d.charCodeAt(0) - 0x06F0 + 48);
+    });
+  }
 
   function norm(s) {
     return (s || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
@@ -56,8 +79,12 @@
 
   function lookup(s) {
     if (!s) return null;
-    if (DICT && Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
-    return ruleTranslate(s);
+    var plain = normDigits(s);
+    if (DICT) {
+      if (Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
+      if (plain !== s && Object.prototype.hasOwnProperty.call(DICT, plain)) return DICT[plain];
+    }
+    return ruleTranslate(plain);
   }
 
   function inlineOnly(el) {
@@ -90,7 +117,7 @@
     if (!txt || txt.length < 1 || !hasArabic(txt)) return;
     var tr = lookup(txt);
     if (!tr) {
-      if (stats.misses.length < 400 && stats.misses.indexOf(txt) === -1) stats.misses.push(txt);
+      if (stats.misses.length < 600 && stats.misses.indexOf(txt) === -1) stats.misses.push(txt);
       return;
     }
     if (tr === txt) return;
@@ -201,6 +228,7 @@
         applyEn();
         startObserver();
         paintButton();
+        setTimeout(function () { translateTree(document.body); }, 400);
       });
     } else {
       lang = 'ar';
@@ -239,15 +267,31 @@
     paintButton();
   }
 
+  /* التخطيط في الوضع الإنجليزي: القواعد اللي في style.css معتمدة على اتجاه RTL */
+  function layoutCss() {
+    return [
+      '.lang-btn{width:auto;min-width:38px;height:38px;padding:0 .45rem;display:inline-flex;align-items:center;justify-content:center;gap:.28rem;font:inherit;font-size:.72rem;font-weight:700;letter-spacing:.02em}',
+      '.lang-btn svg{width:16px;height:16px}',
+      'body.lang-en .english-text,body.lang-en .arabic-text,body.lang-en .pronunciation-text{display:none!important}',
+      /* لوحة جانبية على الموبايل: في LTR لازم تخرج من ناحية اليمين */
+      '@media (max-width:940px){html[dir="ltr"] .sidebar{transform:translateX(100%)}html[dir="ltr"] .sidebar.open{transform:none}}',
+      /* الألواح المنسدلة (الإعدادات/الاختصارات) */
+      'html[dir="ltr"] .sheet{transform:translateX(102%)}',
+      'html[dir="ltr"] .sheet.open{transform:none}',
+      /* ملاحظات القوانين كانت متثبتة RTL */
+      'html[dir="ltr"] .formula .fnote{direction:ltr;text-align:left}',
+      'html[dir="ltr"] .lesson-nav a.next{text-align:right;align-items:flex-end}',
+      'html[dir="ltr"] .lesson-nav a.prev{text-align:left;align-items:flex-start}',
+      /* عربي متبقي جوه عناصر مائلة */
+      'html[dir="ltr"] .steps div{text-align:left}'
+    ].join('\n');
+  }
+
   function injectStyle() {
     if (document.getElementById('langBtnStyle')) return;
     var st = document.createElement('style');
     st.id = 'langBtnStyle';
-    st.textContent =
-      '.lang-btn{width:auto;min-width:38px;height:38px;padding:0 .45rem;display:inline-flex;align-items:center;justify-content:center;gap:.28rem;font:inherit;font-size:.72rem;font-weight:700;letter-spacing:.02em}' +
-      '.lang-btn svg{width:16px;height:16px}' +
-      'body.lang-en .english-text,body.lang-en .arabic-text,body.lang-en .pronunciation-text{display:none!important}' +
-      'html[dir="ltr"] .sidebar{border-inline-start:0}';
+    st.textContent = layoutCss();
     document.head.appendChild(st);
   }
 
@@ -261,6 +305,7 @@
     window.__i18n = {
       stats: stats,
       set: setLang,
+      dump: function () { return { misses: stats.misses.slice(0, 600), hits: stats.hits }; },
       get lang() { return lang; }
     };
   }
