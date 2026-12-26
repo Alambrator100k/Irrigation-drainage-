@@ -117,7 +117,7 @@
     if (!txt || txt.length < 1 || !hasArabic(txt)) return;
     var tr = lookup(txt);
     if (!tr) {
-      if (stats.misses.length < 600 && stats.misses.indexOf(txt) === -1) stats.misses.push(txt);
+      if (stats.misses.length < 4000 && stats.misses.indexOf(txt) === -1) stats.misses.push(txt);
       return;
     }
     if (tr === txt) return;
@@ -130,6 +130,29 @@
       }).join('<br>');
     } else {
       el.textContent = tr;
+    }
+  }
+
+  function translateTextNodes(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        var t = p.tagName ? p.tagName.toLowerCase() : '';
+        if (SKIP_TAGS[t]) return NodeFilter.FILTER_REJECT;
+        return hasArabic(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    for (var i = 0; i < nodes.length; i++) {
+      var raw = nodes[i].nodeValue;
+      var t = norm(raw);
+      if (!t) continue;
+      var tr = lookup(t);
+      if (!tr) continue;
+      var lead = raw.match(/^\s*/)[0], tail = raw.match(/\s*$/)[0];
+      nodes[i].nodeValue = lead + tr + tail;
     }
   }
 
@@ -156,6 +179,7 @@
     var found = root.querySelectorAll(CANDIDATE);
     for (var i = 0; i < found.length; i++) list.push(found[i]);
     for (var j = 0; j < list.length; j++) translateEl(list[j]);
+    translateTextNodes(root);
     translateAttrs(root);
   }
 
@@ -305,7 +329,7 @@
     window.__i18n = {
       stats: stats,
       set: setLang,
-      dump: function () { return { misses: stats.misses.slice(0, 600), hits: stats.hits }; },
+      dump: function () { return { misses: stats.misses.slice(0, 4000), hits: stats.hits }; },
       get lang() { return lang; }
     };
   }
