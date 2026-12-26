@@ -79,6 +79,12 @@
 
   function lookup(s) {
     if (!s) return null;
+    var m1 = s.match(/^ابدأ الدرس\s*(\d+)?\s*—\s*(.+)$/);
+    if (m1) return 'Start lesson ' + (m1[1] || '') + ' — ' + ((DICT && DICT[m1[2]]) || m1[2]);
+    var m2 = s.match(/^كمّل من الدرس\s*(\d+)\s*—\s*(.+)$/);
+    if (m2) return 'Continue from lesson ' + m2[1] + ' — ' + ((DICT && DICT[m2[2]]) || m2[2]);
+    var sc = s.match(/^من\s*(\d+)\s*·\s*جاوبت\s*(\d+)\s*من\s*(\d+)$/);
+    if (sc) return 'You answered ' + sc[2] + ' of ' + sc[1];
     var plain = normDigits(s);
     if (DICT) {
       if (Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
@@ -222,7 +228,10 @@
       var nodes = [];
       for (var i = 0; i < muts.length; i++) {
         var added = muts[i].addedNodes;
-        for (var j = 0; j < added.length; j++) if (added[j].nodeType === 1) nodes.push(added[j]);
+        for (var j = 0; j < added.length; j++) {
+          if (added[j].nodeType === 1) nodes.push(added[j]);
+          else if (added[j].nodeType === 3 && added[j].parentElement) nodes.push(added[j].parentElement);
+        }
       }
       if (!nodes.length) return;
       clearTimeout(timer);
@@ -307,7 +316,8 @@
       'html[dir="ltr"] .lesson-nav a.next{text-align:right;align-items:flex-end}',
       'html[dir="ltr"] .lesson-nav a.prev{text-align:left;align-items:flex-start}',
       /* عربي متبقي جوه عناصر مائلة */
-      'html[dir="ltr"] .steps div{text-align:left}'
+      'html[dir="ltr"] .steps div{text-align:left}',
+      'body.lang-en .nav-link .n{margin-inline-end:.45em}'
     ].join('\n');
   }
 
