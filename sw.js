@@ -2,7 +2,7 @@
    منصة الري والصرف — Service Worker (العمل بدون إنترنت)
    غيّر VERSION مع كل نشر عشان الملفات الجديدة تتحمّل والكاش القديم يتمسح.
    ========================================================================== */
-var VERSION = 'irr-2026-12-22-v2';
+var VERSION = 'irr-2026-12-22-v3';
 var CACHE = 'irrigation-' + VERSION;
 
 var PRECACHE = [
@@ -17,7 +17,9 @@ var PRECACHE = [
   './content6.js',
   './finalquiz.js',
   './data.js',
-  './app.js'
+  './app.js',
+  './i18n.js',
+  './i18n-en.js'
 ];
 
 self.addEventListener('install', function (e) {
